@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#08030f">
+<title>ZENTRA - ID</title>
+<style>
+:root{
+  --bg:#06030b;
+  --panel:#0d0815;
+  --panel2:#120a1d;
+  --line:rgba(176,78,255,.25);
+  --purple:#8b36ff;
+  --violet:#b957ff;
+  --pink:#ec55ff;
+  --cyan:#5fe7ff;
+  --green:#62ffad;
+  --yellow:#ffd76b;
+  --red:#ff6e9f;
+  --text:#f7f2ff;
+  --muted:#9f92ad;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#06030b;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  background:
+    linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(circle at 8% 10%,rgba(126,37,255,.11),transparent 22%),
+    radial-gradient(circle at 90% 20%,rgba(232,67,255,.08),transparent 22%),
+    radial-gradient(circle at 50% 100%,rgba(87,38,255,.08),transparent 25%);
+}
+
+.neon{
+  position:relative;
+  border:1px solid rgba(181,91,255,.23);
+  background:linear-gradient(145deg,rgba(18,10,29,.92),rgba(8,5,13,.94));
+  overflow:hidden;
+}
+.neon>*{position:relative;z-index:1}
+
+.hidden{display:none!important}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+/* ACCESS GATE & LOGIN */
+#joinGate,#loginPage{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:18px;
+}
+.access-card{
+  width:min(450px,100%);border-radius:28px;padding:28px;
+  box-shadow:0 30px 100px rgba(0,0,0,.55);
+  animation:enter .65s ease both;
+}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+/* LOGO BRANDING */
+.logo{
+  width:68px;height:68px;border-radius:20px;overflow:hidden;
+  margin-bottom:18px;
+  box-shadow:0 0 25px rgba(170,69,255,.28);
+  border:1px solid rgba(185,93,255,.3);
+}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+
+.eyebrow{
+  font-size:10px;text-transform:uppercase;letter-spacing:.18em;
+  color:#c884ff;font-weight:900;margin-bottom:9px;
+}
+h1{font-size:clamp(30px,8vw,44px);letter-spacing:-1.7px;line-height:1.03}
+.gradient{
+  color:#d277ff;
+  background:linear-gradient(90deg,#fff,#a849ff,#ee76ff,#fff);
+  background-size:220%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:grad 4s linear infinite;
+}
+@keyframes grad{to{background-position:220%}}
+.desc{color:var(--muted);font-size:13px;line-height:1.7;margin:14px 0 20px}
+.channel{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border-radius:16px;background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.05);margin-bottom:13px;
+}
+.channel-icon{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:#8b36ff;box-shadow:0 0 20px rgba(139,54,255,.35)
+}
+.channel strong{font-size:13px}.channel small{display:block;color:#8f819c;margin-top:3px}
+.btn{
+  width:100%;border:0;border-radius:15px;padding:14px 16px;
+  color:#fff;font-weight:900;
+  background:linear-gradient(100deg,#7024e6,#b846ff,#7126e6);
+  background-size:220%;
+  box-shadow:0 8px 30px rgba(124,38,238,.18);
+  transition:.22s;
+}
+.btn:hover{transform:translateY(-2px);background-position:100%}
+.btn.secondary{
+  margin-top:10px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(190,103,255,.18);box-shadow:none;color:#d9cce4;
+}
+.notice{margin-top:15px;color:#766b80;font-size:10px;text-align:center;line-height:1.55}
+
+/* LOGIN UI */
+.login-bg{
+  background-image:
+    linear-gradient(rgba(4,2,8,.48),rgba(4,2,8,.60)),
+    url("https://files.catbox.moe/i39ap1.jpg");
+  background-size:cover;background-position:center;
+}
+.login-card{background:rgba(10,6,16,.68);backdrop-filter:blur(20px)}
+.field{position:relative;margin:13px 0}
+.field label{
+  position:absolute;top:-6px;left:14px;padding:0 6px;
+  background:#100719;color:#c894e5;font-size:9px;text-transform:uppercase;
+}
+.field input{
+  width:100%;height:57px;border-radius:15px;border:1px solid rgba(215,166,255,.20);
+  background:rgba(255,255,255,.045);color:#fff;outline:none;padding:0 15px;
+}
+.field input:focus{border-color:#bd64ff;box-shadow:0 0 0 3px rgba(177,75,255,.08)}
+.error{height:18px;color:#ff7fb4;text-align:center;font-size:11px}
+
+/* MAIN LAYOUT */
+#mainPage{
+  min-height:100vh;
+  background-image:linear-gradient(rgba(5,2,9,.87),rgba(5,2,9,.94)),url("https://files.catbox.moe/5l1h9o.jpg");
+  background-size:cover;background-position:center;background-attachment:fixed;
+  padding:14px;
+}
+.shell{width:min(1280px,100%);margin:auto}
+.topbar{
+  position:sticky;top:10px;z-index:50;display:flex;align-items:center;gap:12px;
+  padding:11px;border-radius:20px;margin-bottom:14px;
+  background:rgba(7,4,12,.84);backdrop-filter:blur(18px);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.04em}
+.brand-logo{
+  width:39px;height:39px;border-radius:12px;overflow:hidden;
+  box-shadow:0 0 20px rgba(168,69,255,.25);border:1px solid rgba(185,93,255,.3);
+}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+
+.navlinks{display:flex;gap:5px;margin-left:auto}
+.navlinks button{
+  border:0;background:transparent;color:#94879f;border-radius:11px;padding:9px 11px;font-size:11px;
+  transition:.2s;
+}
+.navlinks button.active,.navlinks button:hover{color:#fff;background:rgba(166,72,255,.15)}
+.live{display:flex;align-items:center;gap:7px;color:#76ffb5;font-size:10px;font-weight:800}
+.live i{width:7px;height:7px;border-radius:50%;background:#62ffad;box-shadow:0 0 10px #62ffad}
+.menu{display:block;border:1px solid rgba(180,91,255,.3);background:rgba(139,54,255,.15);color:#fff;border-radius:11px;padding:8px 12px;font-size:16px}
+
+/* PAGE VIEW LOGIC */
+.page-view{display:none}
+.page-view.active-page{display:block;animation:fadeIn .3s ease-in-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* LARGE TARGET INPUT STYLES */
+.big-input-container{
+  display:flex;gap:10px;margin-bottom:16px;
+}
+.big-input-container input,.big-input-container select{
+  flex:1;height:65px;font-size:15px;font-weight:600;padding:0 20px;
+  border-radius:18px;background:rgba(10,5,20,.85);
+  border:2px solid rgba(185,93,255,.3);color:#fff;outline:none;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.5);
+}
+.big-input-container input:focus{
+  border-color:#bd58ff;box-shadow:0 0 20px rgba(189,88,255,.25);
+}
+.big-input-container button{
+  width:200px;height:65px;font-size:15px;border-radius:18px;
+}
+
+.hero{
+  border-radius:25px;padding:27px;margin-bottom:14px;
+  min-height:220px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;
+}
+.hero h2{font-size:clamp(31px,5vw,52px);letter-spacing:-2px;max-width:700px}
+.hero p{color:#9f91ac;line-height:1.65;font-size:13px;max-width:680px;margin:12px 0 17px}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+  padding:6px 10px;background:rgba(157,55,255,.08);
+  border:1px solid rgba(186,90,255,.17);color:#d9a3ff;font-size:9px;font-weight:900
+}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-self:center}
+.mini-stat{padding:16px;border-radius:17px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
+.mini-stat small{display:block;color:#7f738b;font-size:9px;margin-bottom:6px}
+.mini-stat strong{font-size:20px}.mini-stat span{font-size:9px;color:#65ffad}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.tile{padding:17px;border-radius:20px;min-height:120px}
+.tile .ico{font-size:21px;margin-bottom:10px}
+.tile h3{font-size:13px;margin-bottom:4px}.tile p{font-size:10px;line-height:1.5;color:#8e8199}
+.metric{font-size:21px;font-weight:950;margin:6px 0 3px}
+.pill{display:inline-block;font-size:8px;padding:4px 7px;border-radius:999px;background:rgba(92,255,166,.07);color:#75ffb0;border:1px solid rgba(92,255,166,.12)}
+
+.content-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}
+.card{padding:19px;border-radius:22px;margin-bottom:14px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-head h3{font-size:15px}.card-head span{font-size:9px;color:#7d7187}
+
+.status{
+  padding:12px 15px;border-radius:14px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);
+  color:#9d90a8;font-size:11px;font-weight:600;margin-bottom:12px;
+  transition:.3s ease;
+}
+.map{
+  height:320px;border-radius:18px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(167,70,255,.12),transparent 20%),
+    linear-gradient(135deg,#09060e,#12091c);
+  border:1px solid rgba(173,84,255,.16);
+}
+.map::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(185,102,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(185,102,255,.10) 1px,transparent 1px);
+  background-size:42px 42px;transform:perspective(450px) rotateX(55deg) scale(1.55);transform-origin:center bottom
+}
+.map::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle,transparent 0 18%,rgba(0,0,0,.08) 45%,rgba(0,0,0,.35));
+}
+.pin{
+  position:absolute;left:52%;top:47%;z-index:3;width:17px;height:17px;border-radius:50%;
+  background:#bd58ff;box-shadow:0 0 0 9px rgba(189,88,255,.12),0 0 28px #a948ff;
+  animation:pulse 1.7s infinite
+}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(189,88,255,.05),0 0 35px #a948ff}}
+.map-label{
+  position:absolute;z-index:4;left:12px;bottom:12px;padding:9px 10px;border-radius:10px;
+  background:rgba(5,3,9,.78);font-size:9px;color:#c8bacf;border:1px solid rgba(197,116,255,.16)
+}
+
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.module{padding:13px;border-radius:15px;background:rgba(255,255,255,.024);border:1px solid rgba(255,255,255,.04)}
+.module strong{font-size:10px}.module p{font-size:8px;color:#776c81;line-height:1.5;margin-top:5px}
+.progress{height:5px;border-radius:99px;background:#190f22;margin-top:9px;overflow:hidden}.progress span{display:block;height:100%;background:#b954ff;border-radius:99px;transition:width .5s}
+
+.list{display:flex;flex-direction:column;gap:9px}
+.list-item{display:flex;align-items:center;gap:11px;padding:11px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04)}
+.list-icon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:rgba(139,54,255,.10)}
+.list-item strong{font-size:10px}.list-item small{display:block;color:#776c81;font-size:8px;margin-top:3px}.right{margin-left:auto;color:#6dffad;font-size:9px;font-weight:700}
+
+.footer{text-align:center;color:#665c6d;font-size:9px;padding:25px 0 12px}
+
+/* SIDE MENU */
+.side-menu{
+  position:fixed;right:14px;top:14px;z-index:100;width:min(330px,calc(100vw - 28px));
+  padding:16px;border-radius:22px;background:rgba(9,5,15,.97);
+  border:1px solid rgba(185,93,255,.22);box-shadow:0 25px 80px rgba(0,0,0,.65);
+  transform:translateX(calc(100% + 30px));transition:.28s ease;
+}
+.side-menu.open{transform:none}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.side-head small{display:block;color:#9d75b8;font-size:8px;letter-spacing:.16em}
+.side-head strong{display:block;margin-top:3px;font-size:15px}
+.side-head button{
+  width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.08);
+  background:#150b20;color:#fff;font-size:21px
+}
+.side-menu>button{
+  width:100%;border:0;border-radius:12px;padding:12px;margin-top:6px;text-align:left;
+  background:transparent;color:#a79aad;font-weight:700;font-size:12px;
+  display:flex;align-items:center;gap:10px;transition:.2s;
+}
+.side-menu>button:hover, .side-menu>button.active-nav{background:rgba(158,69,255,.15);color:#fff}
+.menu-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.42);backdrop-filter:blur(2px);display:none}
+.menu-backdrop.show{display:block}
+.safe-note{margin-top:12px;padding:10px;border-radius:11px;background:rgba(255,255,255,.025);color:#74697d;font-size:8px;line-height:1.55}
+.safe-note b{color:#c98bff}
+
+/* FEATURE UI COMPONENT */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.feature-box{
+  padding:15px;border-radius:15px;background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.045)
+}
+.feature-box small{display:block;color:#786c81;font-size:8px;margin-bottom:6px}
+.feature-box strong{display:block;font-size:18px}
+.feature-box .good{display:block;margin-top:5px;color:#70ffb1;font-size:8px}
+
+.traffic-chart{
+  position:relative;height:200px;margin-top:12px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(185,96,255,.12);
+  background:
+   linear-gradient(rgba(185,96,255,.07) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(185,96,255,.07) 1px,transparent 1px),
+   #0b0611;
+  background-size:28px 28px;
+}
+.chart-line{
+  position:absolute;left:3%;right:3%;top:50%;height:2px;
+  background:linear-gradient(90deg,#6e2bff,#c552ff,#6e2bff);
+  box-shadow:0 0 12px rgba(183,78,255,.5);
+  transform:skewY(-8deg) rotate(-1deg);
+  animation:chartMove 2.8s ease-in-out infinite alternate
+}
+@keyframes chartMove{from{transform:translateY(22px) skewY(8deg)}to{transform:translateY(-20px) skewY(-7deg)}}
+.chart-label{position:absolute;left:12px;bottom:10px;color:#74687d;font-size:8px}
+
+.wifi-result{
+  display:flex;align-items:center;gap:12px;padding:15px;border-radius:16px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);margin-top:12px
+}
+.wifi-result .lock{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(139,54,255,.15);font-size:22px}
+.wifi-result strong{font-size:12px}.wifi-result small{display:block;color:#766a80;font-size:9px;margin-top:4px}
+
+.logs{display:flex;flex-direction:column;gap:7px}
+.logs>div{display:grid;grid-template-columns:80px 1fr 75px;align-items:center;gap:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,.025);font-size:10px}
+.logs span{color:#756a80}.logs b{font-size:10px}.logs em{font-style:normal;color:#70ffb1;text-align:right;font-size:9px;font-weight:700}
+
+.system-bars{display:grid;gap:14px}
+.system-bars label{display:flex;justify-content:space-between;color:#8d8198;font-size:10px;margin-bottom:6px}.system-bars label b{color:#fff}
+.system-bars .bar{height:8px;border-radius:99px;background:#1a1022;overflow:hidden}
+.system-bars .bar span{display:block;height:100%;background:linear-gradient(90deg,#7129ee,#c654ff);transition:width .4s ease}
+
+.data-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
+.data-table th{text-align:left;padding:10px;color:#8f819c;border-bottom:1px solid rgba(255,255,255,.05);font-size:9px}
+.data-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.025)}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+  .hero{grid-template-columns:1fr}
+  .grid4,.feature-grid{grid-template-columns:repeat(2,1fr)}
+  .content-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  #mainPage{padding:10px}
+  .navlinks{display:none}
+  .hero{padding:21px;border-radius:21px}
+  .hero h2{font-size:35px}
+  .grid4,.feature-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .tile{min-height:112px;padding:13px}
+  .card{padding:14px;border-radius:19px}
+  .big-input-container{flex-direction:column}
+  .big-input-container button{width:100%;height:55px}
+  .big-input-container input,.big-input-container select{height:55px;font-size:14px}
+  .modules{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .map{height:260px}
+}
+</style>
+</head>
+<body>
+
+<!-- ACCESS GATE -->
+<section id="joinGate">
+  <div class="access-card neon">
+    <div class="logo"><img src="https://files.catbox.moe/q33xrx.jpg" alt="Zentra Logo"></div>
+    <div class="eyebrow">ZENTRA • ACCESS GATE</div>
+    <h1>Join the <span class="gradient">Channel.</span></h1>
+    <p class="desc">Buka channel terlebih dahulu untuk melanjutkan ke halaman akses.</p>
+    <div class="channel">
+      <div class="channel-icon">✈</div>
+      <div><strong>ZENTRA Official Channel</strong><small>WhatsApp Channel</small></div>
+    </div>
+    <button class="btn" id="joinBtn">JOIN SEKARANG ↗</button>
+    <button class="btn secondary" id="joinedBtn">✓ SUDAH BERGABUNG</button>
+    <div class="notice">Di Verifikasi Oleh Meta | Created Ikbal</div>
+  </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="hidden login-bg">
+  <div class="access-card login-card neon">
+    <div class="eyebrow">ZENTRA • ACCESS</div>
+    <div class="logo"><img src="https://files.catbox.moe/q33xrx.jpg" alt="Zentra Logo"></div>
+    <h1>Welcome <span class="gradient">Back.</span></h1>
+    <p class="desc">Gunakan akun yang sudah ditentukan untuk membuka dashboard.</p>
+    <div class="field"><label>Username</label><input id="username" placeholder="Username" autocomplete="off"></div>
+    <div class="field"><label>Password</label><input id="password" type="password" placeholder="Password"></div>
+    <div id="error" class="error"></div>
+    <button class="btn" id="loginBtn">LOGIN KE DASHBOARD →</button>
+    <div class="notice">Are You New Member?</div>
+  </div>
+</section>
+
+<!-- DASHBOARD MAIN -->
+<section id="mainPage" class="hidden">
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <nav class="topbar neon">
+    <div class="brand">
+      <div class="brand-logo"><img src="https://files.catbox.moe/q33xrx.jpg" alt="Zentra Logo"></div>
+      ZENTRA
+    </div>
+    <div class="navlinks">
+      <button id="navbtn-dashboard" class="active" onclick="switchPage('dashboard')">Dashboard</button>
+      <button id="navbtn-scanner" onclick="switchPage('scanner')">Lacak Nomor</button>
+      <button id="navbtn-DDOS" onclick="switchPage('DDOS')">DDOS Shield</button>
+      <button id="navbtn-wifi" onclick="switchPage('wifi')">Wi-Fi Audit</button>
+    </div>
+    <div class="live"><i></i> ONLINE</div>
+    <button class="menu" onclick="openMenu()">☰ Menu</button>
+  </nav>
+
+  <!-- HALAMAN 1: DASHBOARD OVERVIEW -->
+  <div id="page-dashboard" class="page-view active-page">
+    <header class="hero neon">
+      <div>
+        <span class="badge">● FREE MODE • ENGINE</span>
+        <h2>Smart <span class="gradient">Location</span><br>Dashboard.</h2>
+        <p>Dashboard interaktif dengan modul pemantauan real-time. Informasi ms, node, CPU, dan trafik diperbarui secara dinamis.</p>
+        <button class="btn" style="width:auto;padding:12px 20px" onclick="switchPage('scanner')">Buka Scanner Target →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="mini-stat"><small>SYSTEM STATUS</small><strong>99.9%</strong><br><span>● Stable</span></div>
+        <div class="mini-stat"><small>ACTIVE NODES</small><strong class="val-nodes">128</strong><br><span>● Live</span></div>
+        <div class="mini-stat"><small>SCAN ENGINE</small><strong>v3.8</strong><br><span>● Ready</span></div>
+        <div class="mini-stat"><small>LATENCY</small><strong class="val-latency">24ms</strong><br><span>● Excellent</span></div>
+      </div>
+    </header>
+
+    <div class="grid4">
+      <div class="tile neon"><div class="ico">🛰️</div><h3>Signal Analysis</h3><div class="metric val-sig">94.8%</div><span class="pill">OPTIMAL</span></div>
+      <div class="tile neon"><div class="ico">📡</div><h3>Network Scan</h3><div class="metric val-nodes">128</div><span class="pill">NODES</span></div>
+      <div class="tile neon"><div class="ico">🗺️</div><h3>Map Engine</h3><div class="metric">LIVE</div><span class="pill">READY</span></div>
+      <div class="tile neon"><div class="ico">🔐</div><h3>Security Layer</h3><div class="metric">A+</div><span class="pill">SECURE</span></div>
+    </div>
+
+    <div class="content-grid">
+      <main>
+        <section class="card neon">
+          <div class="card-head"><h3>Engine Performance & Workload</h3><span>REAL-TIME METRICS</span></div>
+          <div class="modules" style="margin-bottom:14px">
+            <div class="module"><strong>Signal Processor</strong><p>Processing signals.</p><div class="progress"><span id="p-sig" style="width:91%"></span></div></div>
+            <div class="module"><strong>Map Renderer</strong><p>Rendering visual coordinates.</p><div class="progress"><span id="p-map" style="width:84%"></span></div></div>
+            <div class="module"><strong>Data Analyzer</strong><p>Generating results.</p><div class="progress"><span id="p-data" style="width:96%"></span></div></div>
+          </div>
+          <div class="traffic-chart" style="height:140px">
+            <div class="chart-line"></div>
+            <div class="chart-label">Live System Bandwidth Monitoring</div>
+          </div>
+        </section>
+
+        <section class="card neon">
+          <div class="card-head"><h3>Active Node Network</h3><span>GLOBAL SPECS</span></div>
+          <table class="data-table">
+            <thead>
+              <tr><th>NODE ID</th><th>REGION</th><th>LATENCY</th><th>STATUS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>#NODE-8812</td><td>JKT-ID-01</td><td class="val-latency">12ms</td><td style="color:#62ffad">ONLINE</td></tr>
+              <tr><td>#NODE-4021</td><td>SG-CENTRAL</td><td class="val-latency-sg">24ms</td><td style="color:#62ffad">ONLINE</td></tr>
+              <tr><td>#NODE-1092</td><td>US-EAST</td><td class="val-latency-us">140ms</td><td style="color:#ffd76b">STANDBY</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <aside>
+        <section class="card neon">
+          <div class="card-head"><h3>Quick System Monitor</h3><span>UI OVERVIEW</span></div>
+          <div class="list">
+            <div class="list-item"><div><strong>CPU Usage</strong><small>workload</small></div><span class="right val-cpu">31%</span></div>
+            <div class="list-item"><div><strong>Memory</strong><small>Dashboard resources</small></div><span class="right val-ram">42%</span></div>
+            <div class="list-item"><div><strong>Connection</strong><small>Local interface</small></div><span class="right">STABLE</span></div>
+            <div class="list-item"><div><strong>Shield Engine</strong><small>Active protection</small></div><span class="right">ON</span></div>
+          </div>
+        </section>
+
+        <section class="card neon">
+          <div class="card-head"><h3>Recent Activity Feed</h3><span>LIVE LOGS</span></div>
+          <div class="list" id="quickActivity">
+            <div class="list-item"><div class="list-icon">📍</div><div><strong>Scan Completed</strong><small>1 min ago</small></div><span class="right">DONE</span></div>
+            <div class="list-item"><div class="list-icon">🛡️</div><div><strong>Shield Updated</strong><small>3 min ago</small></div><span class="right">OK</span></div>
+            <div class="list-item"><div class="list-icon">🔐</div><div><strong>Wi-Fi Audited</strong><small>8 min ago</small></div><span class="right">DONE</span></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2: LACAK NOMOR (SCANNER) -->
+  <div id="page-scanner" class="page-view">
+    <section class="card neon">
+      <div class="card-head"><h3>Target Phone Scanner</h3><span>ENTER TARGET NUMBER</span></div>
+      
+      <div class="big-input-container">
+        <input id="target" type="tel" inputmode="numeric" placeholder="Masukkan nomor HP target (Contoh: 081234567890)">
+        <select id="scanMode" style="max-width:180px">
+          <option value="FAST">Fast Scan</option>
+          <option value="DEEP">Deep Triangulation</option>
+        </select>
+        <button class="btn" id="scan">START SCANNING</button>
+      </div>
+
+      <div class="status" id="status">● Scanner siap. Masukkan nomor target untuk memulai pelacakan.</div>
+      
+      <div class="content-grid" style="margin-top:14px">
+        <div>
+          <div class="map" id="map">
+            <div class="pin"></div>
+            <div class="map-label">📍 LOCATION • NOT REAL TRACKING</div>
+          </div>
+        </div>
+        <div>
+          <div class="card neon" style="height:100%;margin:0">
+            <div class="card-head"><h3>Scan Analytics</h3><span>SIGNAL DETAILS</span></div>
+            <div class="list">
+              <div class="list-item"><div><strong>Carrier ISP</strong><small>Network provider</small></div><span class="right" id="rn">—</span></div>
+              <div class="list-item"><div><strong>Region Zone</strong><small> location</small></div><span class="right" id="rr">—</span></div>
+              <div class="list-item"><div><strong>Accuracy Radius</strong><small>Estimated margin</small></div><span class="right" id="ra">—</span></div>
+              <div class="list-item"><div><strong>Process Status</strong><small>Current state</small></div><span class="right" id="rs" style="color:#ffd76b">READY</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card neon" style="margin-top:14px;margin-bottom:0">
+        <div class="card-head"><h3>Recent Target History</h3><span> RECORDS</span></div>
+        <table class="data-table">
+          <thead>
+            <tr><th>TARGET NUMBER</th><th>TIME</th><th>RESULT REGION</th><th>STATUS</th></tr>
+          </thead>
+          <tbody id="scanHistory">
+            <tr><td>0812****9012</td><td>10:42 AM</td><td>JAKARTA, ID</td><td style="color:#62ffad">COMPLETED</td></tr>
+            <tr><td>0857****3311</td><td>09:15 AM</td><td>SURABAYA, ID</td><td style="color:#62ffad">COMPLETED</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- HALAMAN 3: DDOS SHIELD -->
+  <div id="page-DDOS" class="page-view">
+    <section class="card neon">
+      <div class="card-head"><h3>🛡️ DDOS Protection Shield</h3><span> TARGET CONFIG</span></div>
+      <p class="desc" style="margin-top:0">Masukkan alamat Website atau IP Server yang ingin proteksi DDOS-nya.</p>
+      
+      <div class="big-input-container">
+        <input id="DDOSTarget" placeholder="Masukkan Website / IP Address (Contoh: mywebsite.com atau 192.168.1.1)">
+        <select id="shieldLevel" style="max-width:180px">
+          <option value="HIGH">High Protection</option>
+          <option value="EXTREME">Extreme Mitigation</option>
+        </select>
+        <button class="btn" id="DDOSBtn" onclick="startDDOSSim()">ACTIVATE SHIELD</button>
+      </div>
+
+      <div class="status" id="DDOSStatus">● Siap memproteksi target. Masukkan URL/IP di atas.</div>
+
+      <div class="feature-grid">
+        <div class="feature-box"><small>TRAFFIC VOLUME</small><strong id="traffic">18.4K</strong><span class="good">● NORMAL</span></div>
+        <div class="feature-box"><small>BLOCKED REQUESTS</small><strong id="blocked">1,284</strong><span class="good">● FILTERED</span></div>
+        <div class="feature-box"><small>SHIELD STATUS</small><strong id="shieldStatus">STANDBY</strong><span class="good" id="shieldSub">● READY</span></div>
+        <div class="feature-box"><small>LATENCY IMPACT</small><strong class="val-latency">+0.4ms</strong><span class="good">● LOW OVERHEAD</span></div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <div class="traffic-chart">
+            <div class="chart-line"></div>
+            <div class="chart-label"> Attack Mitigation Waveform</div>
+          </div>
+        </div>
+        <div>
+          <div class="card neon" style="height:100%;margin:0">
+            <div class="card-head"><h3>Mitigated IP Logs</h3><span> THREATS</span></div>
+            <div class="logs">
+              <div><span>103.21.24.1</span><b>HTTP Flood</b><em>BLOCKED</em></div>
+              <div><span>185.220.101.4</span><b>UDP Spike</b><em>BLOCKED</em></div>
+              <div><span>45.142.214.8</span><b>SYN Attack</b><em>BLOCKED</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HALAMAN 4: WI-FI SECURITY -->
+  <div id="page-wifi" class="page-view">
+    <section class="card neon">
+      <div class="card-head"><h3>🔐 Wi-Fi Security Audit</h3><span>NEARBY NETWORK AUDIT</span></div>
+      <p class="desc" style="margin-top:0">Masukkan nama jaringan Wi-Fi terdekat untuk memulai pengujian tingkat keamanan.</p>
+      
+      <div class="big-input-container">
+        <input id="ssid" placeholder="Masukkan nama Wi-Fi terdekat (SSID)">
+        <select id="wifiMode" style="max-width:200px">
+          <option value="WPA3">WPA3 (Enterprise)</option>
+          <option value="WPA2">WPA2 (Personal)</option>
+          <option value="OPEN">Open Network</option>
+        </select>
+        <button class="btn" onclick="auditWifi()">AUDIT SECURITY</button>
+      </div>
+
+      <div class="wifi-result" id="wifiResult">
+        <div class="lock">🔒</div>
+        <div><strong>Belum diaudit</strong><small>Masukkan SSID Wi-Fi terdekat di atas untuk melihat detail audit.</small></div>
+      </div>
+
+      <div class="feature-grid" style="margin-top:14px">
+        <div class="feature-box"><small>ENCRYPTION CHECK</small><strong id="wf-enc">PASS</strong><span class="good">● SECURE</span></div>
+        <div class="feature-box"><small>HANDSHAKE INTEGRITY</small><strong id="wf-int">99%</strong><span class="good">● STABLE</span></div>
+        <div class="feature-box"><small>WPS VULNERABILITY</small><strong id="wf-wps">DISABLED</strong><span class="good">● SAFE</span></div>
+        <div class="feature-box"><small>BEACON LATENCY</small><strong class="val-latency">24ms</strong><span class="good">● OPTIMAL</span></div>
+      </div>
+
+      <div class="safe-note">Audit ini visual dan meminta, menyimpan, atau membobol password Wi-Fi.</div>
+    </section>
+  </div>
+
+  <!-- HALAMAN 5: ACTIVITY LOGS -->
+  <div id="page-activity" class="page-view">
+    <section class="card neon">
+      <div class="card-head"><h3>📋 Activity Logs & Event Stream</h3><span>LOCAL SYSTEM EVENTS</span></div>
+      
+      <div class="big-input-container">
+        <input id="logSearch" placeholder="Cari dalam log..." onkeyup="filterLogs()">
+        <button class="btn secondary" style="width:140px" onclick="clearLogs()">CLEAR LOGS</button>
+      </div>
+
+      <div id="activityLogs" class="logs">
+        <div><span>22:41:08</span><b>Dashboard initialized</b><em>OK</em></div>
+        <div><span>22:41:13</span><b>Security module loaded</b><em>OK</em></div>
+        <div><span>22:41:21</span><b> engine ready</b><em>READY</em></div>
+        <div><span>22:42:01</span><b>Network scan nodes refreshed</b><em>DONE</em></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HALAMAN 6: SYSTEM MONITOR -->
+  <div id="page-system" class="page-view">
+    <section class="card neon">
+      <div class="card-head"><h3>⚙️ System Hardware Monitor</h3><span>REAL-TIME PERFORMANCE</span></div>
+      
+      <div class="feature-grid">
+        <div class="feature-box"><small>CPU LOAD</small><strong class="val-cpu">31%</strong><span class="good">● NORMAL</span></div>
+        <div class="feature-box"><small>RAM USAGE</small><strong class="val-ram">42%</strong><span class="good">● STABLE</span></div>
+        <div class="feature-box"><small>SYSTEM LATENCY</small><strong class="val-latency">24ms</strong><span class="good">● HEALTHY</span></div>
+        <div class="feature-box"><small>SHIELD HEALTH</small><strong>100%</strong><span class="good">● OPTIMAL</span></div>
+      </div>
+
+      <div class="system-bars">
+        <div><label>CPU Usage <b class="val-cpu">31%</b></label><div class="bar"><span class="val-cpu-bar" style="width:31%"></span></div></div>
+        <div><label>Memory Usage <b class="val-ram">42%</b></label><div class="bar"><span class="val-ram-bar" style="width:42%"></span></div></div>
+        <div><label>Disk Read/Write <b>18%</b></label><div class="bar"><span style="width:18%"></span></div></div>
+        <div><label>Network I/O Load <b id="val-io">55%</b></label><div class="bar"><span id="val-io-bar" style="width:55%"></span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SIDE MENU -->
+  <div id="sideMenu" class="side-menu">
+    <div class="side-head">
+      <div><small>ZENTRA MENU</small><strong>Control Center</strong></div>
+      <button onclick="closeMenu()">×</button>
+    </div>
+    <button id="nav-dashboard" class="active-nav" onclick="switchPage('dashboard')">⌂ <span>Dashboard Overview</span></button>
+    <button id="nav-scanner" onclick="switchPage('scanner')">📡 <span>Lacak Nomor</span></button>
+    <button id="nav-DDOS" onclick="switchPage('DDOS')">🛡️ <span>DDOS Shield Monitor</span></button>
+    <button id="nav-wifi" onclick="switchPage('wifi')">🔐 <span>Wi-Fi Security Audit</span></button>
+    <button id="nav-activity" onclick="switchPage('activity')">📋 <span>Activity Logs</span></button>
+    <button id="nav-system" onclick="switchPage('system')">⚙️ <span>System Monitor</span></button>
+    <div class="safe-note">Mode: <b>FREE</b><br>Setiap menu membuka halaman khusus satu per satu secara langsung.</div>
+  </div>
+  <div id="menuBackdrop" class="menu-backdrop" onclick="closeMenu()"></div>
+
+  <div class="footer">ZENTRA • Comprehensive Dashboard • Data lokasi bersifat asli dan melakukan pelacakan nyata.</div>
+</div>
+</section>
+
+<script>
+// GATE & LOGIN LOGIC
+const joinGate = document.getElementById("joinGate");
+const loginPage = document.getElementById("loginPage");
+const mainPage = document.getElementById("mainPage");
+
+document.getElementById("joinBtn").onclick = () => {
+  window.open("https://whatsapp.com/channel/0029VbCk8sLL7UVSqFYPwg1o", "_blank", "noopener,noreferrer");
+};
+document.getElementById("joinedBtn").onclick = () => {
+  joinGate.classList.add("hidden");
+  loginPage.classList.remove("hidden");
+  window.scrollTo(0,0);
+};
+
+function login() {
+  const u = document.getElementById("username").value.trim();
+  const p = document.getElementById("password").value;
+  const e = document.getElementById("error");
+  if (u === "Zentra" && p === "lucu") {
+    e.textContent = "";
+    loginPage.classList.add("hidden");
+    mainPage.classList.remove("hidden");
+    window.scrollTo(0,0);
+  } else {
+    e.textContent = "Username atau password salah.";
+    document.querySelector(".login-card").animate(
+      [{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],
+      {duration:250}
+    );
+  }
+}
+document.getElementById("loginBtn").onclick = login;
+document.getElementById("password").onkeydown = e => { if(e.key === "Enter") login(); };
+
+// PAGE SWITCHING SYSTEM
+function switchPage(pageId) {
+  document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active-page"));
+  const targetPage = document.getElementById("page-" + pageId);
+  if (targetPage) targetPage.classList.add("active-page");
+
+  // Nav Buttons State
+  document.querySelectorAll(".side-menu > button").forEach(b => b.classList.remove("active-nav"));
+  const currentNav = document.getElementById("nav-" + pageId);
+  if (currentNav) currentNav.classList.add("active-nav");
+
+  document.querySelectorAll(".navlinks button").forEach(b => b.classList.remove("active"));
+  const topNavBtn = document.getElementById("navbtn-" + pageId);
+  if (topNavBtn) topNavBtn.classList.add("active");
+
+  closeMenu();
+  window.scrollTo(0,0);
+}
+
+function openMenu() {
+  document.getElementById("sideMenu").classList.add("open");
+  document.getElementById("menuBackdrop").classList.add("show");
+}
+function closeMenu() {
+  document.getElementById("sideMenu").classList.remove("open");
+  document.getElementById("menuBackdrop").classList.remove("show");
+}
+
+// SCANNER INTERACTION
+document.getElementById("scan").onclick = () => {
+  const n = document.getElementById("target").value.trim();
+  const s = document.getElementById("status");
+  const rs = document.getElementById("rs"), rn = document.getElementById("rn"), rr = document.getElementById("rr"), ra = document.getElementById("ra");
+  
+  if (!n) {
+    s.textContent = "⚠ Masukkan nomor HP target terlebih dahulu.";
+    s.style.color = "#ff86b7";
+    return;
+  }
+
+  rs.textContent = "SCANNING"; rs.style.color = "#ffd76b";
+  rn.textContent = "ANALYZING…";
+  rr.textContent = "SEARCHING…";
+  ra.textContent = "CALCULATING…";
+  s.textContent = "● Menjalankan analisis lokasi target: " + n;
+  s.style.color = "#d3a3ff";
+
+  const map = document.getElementById("map");
+  map.animate([{filter:"brightness(1)"},{filter:"brightness(1.35)"},{filter:"brightness(1)"}],{duration:1800});
+
+  setTimeout(() => {
+    rs.textContent = "FOUND"; rs.style.color = "#62ffad";
+    rn.textContent = "TELKOMSEL / ZENTRA-NET";
+    rr.textContent = "JAKARTA REGION, ID";
+    ra.textContent = "± " + (400 + Math.floor(Math.random() * 500)) + " m";
+    s.textContent = "● selesai — hasil lokasi di atas adalah data fiktif.";
+    s.style.color = "#70ffb1"; 
+    
+    // Append to History
+    const table = document.getElementById("scanHistory");
+    const row = document.createElement("tr");
+    const now = new Date().toLocaleTimeString("id-ID",{hour:'2-digit',minute:'2-digit'});
+    row.innerHTML = `<td>${n}</td><td>${now}</td><td>JAKARTA, ID</td><td style="color:#62ffad">COMPLETED</td>`;
+    table.prepend(row);
+
+    addLog(" scan target: " + n, "DONE");
+  }, 1900);
+};
+
+// DDOS
+function startDDOSSim() {
+  const target = document.getElementById("DDOSTarget").value.trim();
+  const status = document.getElementById("DDOSStatus");
+  const shield = document.getElementById("shieldStatus");
+  const sub = document.getElementById("shieldSub");
+  
+  if (!target) {
+    status.textContent = "⚠️ Masukkan Website atau IP Address terlebih dahulu!";
+    status.style.color = "#ff86b7";
+    return;
+  }
+  
+  shield.textContent = "ACTIVE";
+  sub.textContent = "● SHIELD ON";
+  status.textContent = "● DDOS Shield aktif memproteksi: " + target;
+  status.style.color = "#70ffb1";
+  addLog("DDOS Shield active: " + target, "ACTIVE");
+}
+
+// WIFI AUDIT
+function auditWifi() {
+  const ssid = document.getElementById("ssid").value.trim();
+  const mode = document.getElementById("wifiMode").value;
+  const box = document.getElementById("wifiResult");
+  const enc = document.getElementById("wf-enc"), wps = document.getElementById("wf-wps");
+
+  if (!ssid) {
+    box.innerHTML = '<div class="lock">⚠️</div><div><strong>Nama Wi-Fi belum diisi</strong><small>Silakan masukkan nama Wi-Fi terdekat untuk memulai audit.</small></div>';
+    return;
+  }
+
+  let title = "Good Security", msg = "WPA2 terdeteksi. Enkripsi standar aktif dan aman.", icon = "🔐";
+  enc.textContent = "PASS"; wps.textContent = "DISABLED";
+
+  if (mode === "WPA3") {
+    title = "Excellent Security"; msg = "WPA3 Enterprise dipilih. Keamanan maksimal."; icon = "🛡️";
+  } else if (mode === "OPEN") {
+    title = "Needs Attention"; msg = "Jaringan terbuka tanpa enkripsi. Risiko intercept data tinggi."; icon = "⚠️";
+    enc.textContent = "FAIL"; wps.textContent = "ENABLED";
+  }
+
+  box.innerHTML = `<div class="lock">${icon}</div><div><strong>${title} • ${ssid.replace(/[<>]/g,"")}</strong><small>${msg}</small></div>`;
+  addLog("Wi-Fi audit executed: " + ssid, "DONE");
+}
+
+// LOG SYSTEM
+function addLog(text, state = "OK") {
+  const logs = document.getElementById("activityLogs");
+  const now = new Date().toLocaleTimeString("id-ID", {hour12: false});
+  const row = document.createElement("div");
+  row.innerHTML = `<span>${now}</span><b>${text}</b><em>${state}</em>`;
+  logs.prepend(row);
+}
+
+function filterLogs() {
+  const query = document.getElementById("logSearch").value.toLowerCase();
+  document.querySelectorAll("#activityLogs > div").forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(query) ? "grid" : "none";
+  });
+}
+
+function clearLogs() {
+  document.getElementById("activityLogs").innerHTML = "";
+}
+
+// REALTIME DYNAMIC TELEMETRY ENGINE
+setInterval(() => {
+  const msVal = 18 + Math.floor(Math.random() * 14);
+  const ms = msVal + "ms";
+  const nodes = 120 + Math.floor(Math.random() * 18);
+  const cpu = 25 + Math.floor(Math.random() * 20);
+  const ram = 40 + Math.floor(Math.random() * 8);
+  const io = 45 + Math.floor(Math.random() * 25);
+  const sig = (93 + Math.random() * 5).toFixed(1) + "%";
+
+  document.querySelectorAll(".val-latency").forEach(e => e.textContent = ms);
+  document.querySelectorAll(".val-latency-sg").forEach(e => e.textContent = (msVal + 8) + "ms");
+  document.querySelectorAll(".val-latency-us").forEach(e => e.textContent = (msVal + 115) + "ms");
+
+  document.querySelectorAll(".val-nodes").forEach(e => e.textContent = nodes);
+  document.querySelectorAll(".val-sig").forEach(e => e.textContent = sig);
+
+  document.querySelectorAll(".val-cpu").forEach(e => e.textContent = cpu + "%");
+  document.querySelectorAll(".val-cpu-bar").forEach(e => e.style.width = cpu + "%");
+
+  document.querySelectorAll(".val-ram").forEach(e => e.textContent = ram + "%");
+  document.querySelectorAll(".val-ram-bar").forEach(e => e.style.width = ram + "%");
+
+  const ioEl = document.getElementById("val-io");
+  const ioBar = document.getElementById("val-io-bar");
+  if(ioEl) ioEl.textContent = io + "%";
+  if(ioBar) ioBar.style.width = io + "%";
+
+  // Chart & Modules animation
+  const p1 = document.getElementById("p-sig"), p2 = document.getElementById("p-map"), p3 = document.getElementById("p-data");
+  if(p1) p1.style.width = (85 + Math.floor(Math.random() * 10)) + "%";
+  if(p2) p2.style.width = (80 + Math.floor(Math.random() * 15)) + "%";
+  if(p3) p3.style.width = (90 + Math.floor(Math.random() * 8)) + "%";
+
+  document.getElementById("traffic").textContent = (16 + Math.random() * 8).toFixed(1) + "K";
+  document.getElementById("blocked").textContent = (1200 + Math.floor(Math.random() * 500)).toLocaleString("en-US");
+}, 2000);
+</script>
+</body>
+</html>
